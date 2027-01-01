@@ -3,7 +3,7 @@ import { lines, useContent } from "@/lib/content";
 import { useEffect, useState } from "react";
 import { db } from "@/lib/plans";
 import { Link } from "@tanstack/react-router";
-import { Globe2, Leaf } from "lucide-react";
+import { Leaf, Mail, MapPin, Phone } from "lucide-react";
 
 function columns(text: string) {
   const cols: Array<{ title: string; links: Array<{ label: string; to: string }> }> = [];
@@ -26,44 +26,37 @@ export function SiteFooter() {
     void db.from("site_pages").select("slug,title").eq("published", true).eq("show_in_footer", true)
       .then(({ data }: { data: Array<{ slug: string; title: string }> | null }) => setPages(data ?? []));
   }, []);
+  const link = "transition-opacity hover:opacity-100 hover:underline underline-offset-4";
   return (
-    <footer className="border-t border-border bg-card/40">
-      <div className="container-leaf py-8 grid grid-cols-2 md:grid-cols-6 gap-x-6 gap-y-5">
-        <div className="col-span-2 md:col-span-2">
-          <Link to="/" className="flex items-center gap-2 font-display text-xl font-semibold">
-            <span className="grid place-items-center h-9 w-9 rounded-xl gradient-leaf text-primary-foreground"><Leaf className="h-5 w-5" /></span>
+    <footer className="bg-foreground text-background">
+      <div className="container-leaf grid grid-cols-2 gap-x-6 gap-y-6 py-8 sm:grid-cols-4 lg:grid-cols-[1.7fr_repeat(4,1fr)]">
+        <div className="col-span-2 sm:col-span-4 lg:col-span-1">
+          <Link to="/" className="flex items-center gap-2 font-display text-lg font-semibold">
+            <span className="grid h-8 w-8 place-items-center rounded-lg gradient-leaf text-primary-foreground"><Leaf className="h-4 w-4" /></span>
             LEAF
           </Link>
-          <p className="mt-2 text-xs text-muted-foreground max-w-sm">
-            {content.blurb}
-          </p>
-          <address className="mt-2 max-w-sm space-y-0.5 text-xs not-italic text-muted-foreground">
-            <p><a href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a></p>
-            <p><a href={`mailto:${CONTACT.info}`}>{CONTACT.info}</a></p>
-            <p>{CONTACT.address}</p>
-            <p>CAC Reg. No. {CONTACT.cac}</p>
-          </address>
+          <p className="mt-2 max-w-xs text-xs leading-relaxed opacity-70">{content.blurb}</p>
         </div>
         {cols.map((c) => (
-          <div key={c.title}>
-            <h4 className="font-display text-sm font-semibold">{c.title}</h4>
-            <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
-              {c.links.map((l) => (
-                <li key={l.to}><a href={l.to} className="hover:text-foreground">{l.label}</a></li>
-              ))}
+          <nav key={c.title} aria-label={c.title}>
+            <h4 className="text-xs font-semibold uppercase tracking-wider">{c.title}</h4>
+            <ul className="mt-2 space-y-1 text-sm">
+              {c.links.map((l) => <li key={l.to}><a href={l.to} className={`opacity-70 ${link}`}>{l.label}</a></li>)}
             </ul>
-          </div>
+          </nav>
         ))}
       </div>
-      {pages.length > 0 && (
-        <div className="container-leaf pb-6 flex flex-wrap gap-4 text-sm text-muted-foreground">
-          {pages.map((p) => <a key={p.slug} href={["privacy", "terms", "about"].includes(p.slug) ? `/${p.slug}` : `/p/${p.slug}`} className="hover:text-foreground">{p.title}</a>)}
-        </div>
-      )}
-      <div className="border-t border-border">
-        <div className="container-leaf py-3 flex flex-col sm:flex-row gap-3 items-center justify-between text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} LEAF — a product of 4GO Technology LTD. All rights reserved.</p>
-          <p className="flex items-center gap-2"><Globe2 className="h-3.5 w-3.5" /> Available worldwide</p>
+      <div className="border-t border-background/15">
+        <address className="container-leaf flex flex-col gap-2 py-3 text-xs not-italic sm:flex-row sm:flex-wrap sm:gap-x-6">
+          <a href={`tel:${CONTACT.phone}`} className="flex items-center gap-2"><Phone className="h-3.5 w-3.5" />{CONTACT.phone}</a>
+          <a href={`mailto:${CONTACT.info}`} className="flex items-center gap-2"><Mail className="h-3.5 w-3.5" />{CONTACT.info}</a>
+          <span className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5 shrink-0" />{CONTACT.address}</span>
+        </address>
+      </div>
+      <div className="border-t border-background/15">
+        <div className="container-leaf flex flex-wrap items-center gap-x-4 gap-y-1 py-3 text-xs opacity-60">
+          <p className="mr-auto">© {new Date().getFullYear()} LEAF, a product of 4GO Technology LTD · CAC Reg. No. {CONTACT.cac}</p>
+          {pages.map((p) => <a key={p.slug} href={["privacy", "terms", "about"].includes(p.slug) ? `/${p.slug}` : `/p/${p.slug}`} className={link}>{p.title}</a>)}
         </div>
       </div>
     </footer>
