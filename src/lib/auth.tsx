@@ -1,3 +1,4 @@
+import { uploadSignupCac } from "@/lib/cac-signup.functions";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { Navigate, useRouterState } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
@@ -24,6 +25,7 @@ type AuthContextValue = {
   ready: boolean;
   signIn: (input: { email: string; password: string; role?: Role }) => Promise<AuthUser>;
   signUp: (input: {
+    cacFile?: File;
     name: string;
     email: string;
     password: string;
@@ -109,7 +111,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return next;
   };
 
-  const signUp: AuthContextValue["signUp"] = async ({ name, email, password, role, company }) => {
+  const signUp: AuthContextValue["signUp"] = async ({ name, email, password, role, company, cacFile }) => {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
@@ -126,7 +128,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!data.user?.email) throw new Error("Sign up failed.");
     // No session means the email must be confirmed first
     if (!data.session) {
-      window.location.assign("/check-email");
+      // Send the CAC file now: the person has no session until they confirm
+      let cacFailed = false;
+      if (role === "company" && cacFile) {
+        try {
+          const dataUrl = await new Promise<string>((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result));
+            reader.onerror = () => reject(new Error("Could not read the file."));
+            reader.readAsDataURL(cacFile);
+          });
+          await uploadSignupCac({ data: { userId: data.user.id, filename: cacFile.name, base64: dataUrl.slice(dataUrl.indexOf(",") + 1) } });
+        } catch {
+          cacFailed = true;
+        }
+      }
+      window.location.assign(cacFailed ? "/check-email?cac=failed" : "/check-email");
       return new Promise<never>(() => {});
     }
     const next = await loadProfile(data.user.id, data.user.email);

@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { PayrollSwitch } from "@/components/payroll-feature";
 import { CurrencyRates } from "@/components/currency";
+import { FEATURES } from "@/lib/features";
+import { AdminStaffing } from "@/components/admin-staffing";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { db, fetchPlans, naira, type Plan } from "@/lib/plans";
 
-const blank = { id: "", name: "", audience: "talent", price_ngn: "", duration_days: "30", tier: "pro", features: "", active: true, sort: "0", max_jobs: "", max_seats: "" };
+const blank = { id: "", name: "", audience: "talent", price_ngn: "", duration_days: "30", tier: "pro", features: "", active: true, sort: "0", max_jobs: "", max_seats: "", modules: null as string[] | null };
 const select = "h-10 w-full rounded-md border border-input bg-background px-3 text-sm";
 
 export function AdminPlans() {
@@ -45,6 +47,7 @@ export function AdminPlans() {
   return (
     <div className="space-y-4">
       <PayrollSwitch />
+      <AdminStaffing />
       <CurrencyRates />
       <Button variant="hero" onClick={() => setF(blank)}>New plan</Button>
       {f && (
@@ -55,6 +58,16 @@ export function AdminPlans() {
           {field("For", <select className={select} value={f.audience} onChange={(e) => set("audience", e.target.value)}><option value="talent">Job seekers</option><option value="company">Companies</option></select>)}
           {field("Access level", <select className={select} value={f.tier} onChange={(e) => set("tier", e.target.value)}><option value="free">Free</option><option value="pro">Pro</option><option value="enterprise">Enterprise</option></select>)}
           {field("Display order", input("sort"))}
+          <fieldset className="sm:col-span-3">
+            <legend className="text-sm font-medium">What this plan unlocks</legend>
+            <div className="mt-2 grid gap-2 sm:grid-cols-3">
+              {FEATURES[f.audience as "company" | "talent"].map(([key, name]) => {
+                const chosen = f.modules ?? FEATURES[f.audience as "company" | "talent"].map(([k]) => k);
+                return <label key={key} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={chosen.includes(key)}
+                  onChange={(e) => setF((x) => x && { ...x, modules: e.target.checked ? [...chosen, key] : chosen.filter((k) => k !== key) })} />{name}</label>;
+              })}
+            </div>
+          </fieldset>
           {f.audience === "company" && (["max_jobs", "max_seats"] as const).map((k) => <div key={k}>{field(k === "max_jobs" ? "Live job limit (empty = unlimited)" : "Recruiter seat limit (empty = unlimited)", <Input type="number" min={0} value={f[k]} onChange={(e) => set(k, e.target.value)} />)}</div>)}
           <div className="sm:col-span-3">{field("Features, one per line", <textarea rows={4} className="w-full rounded-md border border-input bg-background p-3 text-sm" value={f.features} onChange={(e) => set("features", e.target.value)} />)}</div>
           <label className="text-sm flex items-center gap-2"><input type="checkbox" checked={f.active} onChange={(e) => set("active", e.target.checked)} />Visible to customers</label>
@@ -73,7 +86,7 @@ export function AdminPlans() {
                 <td className="px-4 py-3">{p.duration_days}</td>
                 <td className="px-4 py-3">{p.active ? "Visible" : "Hidden"}</td>
                 <td className="px-4 py-3 text-right whitespace-nowrap">
-                  <Button size="sm" variant="ghost" onClick={() => setF({ ...p, price_ngn: String(p.price_ngn ?? ""), duration_days: String(p.duration_days), sort: String(p.sort), max_jobs: String((p as any).max_jobs ?? ""), max_seats: String((p as any).max_seats ?? ""), features: p.features.join("\n") })}>Edit</Button>
+                  <Button size="sm" variant="ghost" onClick={() => setF({ ...p, price_ngn: String(p.price_ngn ?? ""), duration_days: String(p.duration_days), sort: String(p.sort), modules: (p as any).modules ?? null, max_jobs: String((p as any).max_jobs ?? ""), max_seats: String((p as any).max_seats ?? ""), features: p.features.join("\n") })}>Edit</Button>
                   <Button size="sm" variant="ghost" className="text-destructive" onClick={() => void remove(p)}>Delete</Button>
                 </td>
               </tr>

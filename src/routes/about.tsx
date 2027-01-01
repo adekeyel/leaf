@@ -1,5 +1,6 @@
+import { useStaffing } from "@/lib/staffing";
 import { loadPage } from "@/lib/blocks";
-import { BlockPage } from "@/components/block-page";
+import { AddedSections } from "@/components/added-sections";
 import { CmsPage } from "@/components/cms-page";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
@@ -118,6 +119,7 @@ const commitments = [
 ];
 
 function AboutPage() {
+  const staffingOn = useStaffing()?.on;
   return (
     <SiteLayout>
       <PageHero
@@ -209,7 +211,7 @@ function AboutPage() {
           An integrated platform for recruitment, AI, and workforce solutions.
         </h2>
         <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {services.map((s) => (
+          {services.filter((x) => staffingOn || x.title !== "Staffing Solutions").map((s) => (
             <div key={s.title} className="rounded-2xl border border-border bg-card p-6">
               <div className="h-11 w-11 grid place-items-center rounded-xl bg-leaf-mint text-leaf-deep">
                 <s.icon className="h-5 w-5" />
@@ -350,5 +352,5 @@ function AboutPage() {
 function Page() {
   const built = Route.useLoaderData();
   const original = Route.useSearch() as { original?: unknown };
-  return built && !original.original ? <BlockPage blocks={built.blocks} /> : <CmsPage slug="about" fallback={<AboutPage />} />;
+  return <AddedSections.Provider value={built && !original.original ? built.blocks : []}><CmsPage slug="about" fallback={<AboutPage />} /></AddedSections.Provider>;
 }

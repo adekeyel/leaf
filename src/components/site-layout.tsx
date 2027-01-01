@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
+import { useAddedSections } from "./added-sections";
+import { Blocks } from "./block-page";
 import { EditableText } from "./editable-text";
 
 interface Props {
@@ -11,10 +13,14 @@ interface Props {
 }
 
 export function SiteLayout({ children }: { children: ReactNode }) {
+  const added = useAddedSections();
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <SiteHeader />
-      <main className="flex-1"><EditableText>{children}</EditableText></main>
+      <main className="flex-1">
+        <EditableText>{children}</EditableText>
+        <Blocks blocks={added} />
+      </main>
       <SiteFooter />
     </div>
   );

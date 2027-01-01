@@ -1,3 +1,4 @@
+import { CONTACT } from "@/components/contact-details";
 import { lines, useContent } from "@/lib/content";
 import { useEffect, useState } from "react";
 import { db } from "@/lib/plans";
@@ -36,6 +37,12 @@ export function SiteFooter() {
           <p className="mt-4 text-sm text-muted-foreground max-w-sm">
             {content.blurb}
           </p>
+          <address className="mt-4 max-w-sm space-y-1 text-sm not-italic text-muted-foreground">
+            <p><a href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a></p>
+            <p><a href={`mailto:${CONTACT.info}`}>{CONTACT.info}</a></p>
+            <p>{CONTACT.address}</p>
+            <p>CAC Reg. No. {CONTACT.cac}</p>
+          </address>
         </div>
         {cols.map((c) => (
           <div key={c.title}>

@@ -34,7 +34,7 @@ function SignUp() {
     setSubmitting(true);
     setError(null);
     try {
-      await signUp({ name, email, password, role, company: role === "company" ? company : undefined });
+      await signUp({ name, email, password, role, company: role === "company" ? company : undefined, cacFile: role === "company" ? cacFile ?? undefined : undefined });
       if (role === "company" && cacFile) {
         try {
           await uploadCac(cacFile);

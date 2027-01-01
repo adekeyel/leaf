@@ -1,3 +1,4 @@
+import { useLocked } from "@/lib/features";
 import { usePayrollOn } from "@/components/payroll-feature";
 import { type ReactNode, useState } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
@@ -75,6 +76,7 @@ function DashboardLayoutInner({ role, title, description, actions, children }: P
   const activeRole: Role = user?.role ?? role ?? "talent";
   const nav = activeRole === "talent" ? talentNav : companyNav;
   const payrollOn = usePayrollOn();
+  const locked = useLocked(user?.role ?? role ?? "talent");
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   const handleSignOut = () => {
@@ -200,7 +202,13 @@ function DashboardLayoutInner({ role, title, description, actions, children }: P
             </div>
             {actions && <div className="flex gap-2">{actions}</div>}
           </div>
-          {children}
+          {locked(pathname) ? (
+            <div className="max-w-lg rounded-2xl border border-border bg-card p-6">
+              <h2 className="text-xl">Choose a plan to continue</h2>
+              <p className="my-3 text-sm text-muted-foreground">Your current plan does not include this page.</p>
+              <Button asChild variant="hero"><Link to="/upgrade">See plans and pay</Link></Button>
+            </div>
+          ) : children}
         </div>
       </div>
     </div>

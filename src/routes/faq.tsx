@@ -1,5 +1,5 @@
 import { loadPage } from "@/lib/blocks";
-import { BlockPage } from "@/components/block-page";
+import { AddedSections } from "@/components/added-sections";
 import { lines, useContent } from "@/lib/content";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
@@ -114,5 +114,5 @@ function FaqPage() {
 function Page() {
   const built = Route.useLoaderData();
   const original = Route.useSearch() as { original?: unknown };
-  return built && !original.original ? <BlockPage blocks={built.blocks} /> : <FaqPage />;
+  return <AddedSections.Provider value={built && !original.original ? built.blocks : []}><FaqPage /></AddedSections.Provider>;
 }

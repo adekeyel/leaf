@@ -8,14 +8,9 @@ async function assertProAccess(
   supabaseClient: { from: (t: string) => any; rpc: (fn: string, args: Record<string, unknown>) => any },
   userId: string,
 ) {
-  const [{ data: profile }, { data: isAdmin }, { data: isSuper }] = await Promise.all([
-    supabaseClient.from("profiles").select("subscription_tier").eq("id", userId).maybeSingle(),
-    supabaseClient.rpc("has_role", { _user_id: userId, _role: "admin" }),
-    supabaseClient.rpc("has_role", { _user_id: userId, _role: "super_admin" }),
-  ]);
-  const tier = (profile?.subscription_tier as string | undefined) ?? "free";
-  if (isAdmin || isSuper || tier === "pro" || tier === "enterprise") return;
-  throw new Error("AI tools are available on the Pro plan. Upgrade to unlock LEAF AI.");
+  const { data } = await supabaseClient.rpc("my_features", {});
+  if ((data as string[] | null)?.includes("ai_tools")) return;
+  throw new Error("Your plan does not include AI tools. Upgrade to unlock LEAF AI.");
 }
 
 /** AI job description writer — recruiters. */

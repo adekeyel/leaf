@@ -1,5 +1,5 @@
 import { loadPage } from "@/lib/blocks";
-import { BlockPage } from "@/components/block-page";
+import { AddedSections } from "@/components/added-sections";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GraduationCap, FileText, MessageSquare, Sparkles, Briefcase, Compass, ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -91,5 +91,5 @@ function TalentPage() {
 function Page() {
   const built = Route.useLoaderData();
   const original = Route.useSearch() as { original?: unknown };
-  return built && !original.original ? <BlockPage blocks={built.blocks} /> : <TalentPage />;
+  return <AddedSections.Provider value={built && !original.original ? built.blocks : []}><TalentPage /></AddedSections.Provider>;
 }

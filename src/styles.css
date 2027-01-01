@@ -127,3 +127,9 @@
   background-clip: text;
   color: transparent;
 }
+
+/* Phones: let grid and flex columns shrink instead of pushing the page sideways */
+@layer base {
+  .grid > * { min-width: 0; }
+  body { overflow-wrap: break-word; }
+}

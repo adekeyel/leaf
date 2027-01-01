@@ -1,5 +1,6 @@
+import { useStaffing } from "@/lib/staffing";
 import { loadPage } from "@/lib/blocks";
-import { BlockPage } from "@/components/block-page";
+import { AddedSections } from "@/components/added-sections";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Building2, Wallet, Users, BarChart3, ShieldCheck, Brain, ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -35,6 +36,7 @@ const staffing = [
 ];
 
 function CompaniesPage() {
+  const staffingOn = useStaffing()?.on;
   return (
     <SiteLayout>
       <PageHero
@@ -58,7 +60,7 @@ function CompaniesPage() {
         ))}
       </section>
 
-      {/* Staffing */}
+      {staffingOn && (
       <section className="container-leaf pb-24">
         <div className="rounded-3xl border border-border bg-gradient-to-br from-cream to-background p-8 md:p-14 grid lg:grid-cols-[1.2fr_1fr] gap-10 items-center">
           <div>
@@ -69,7 +71,7 @@ function CompaniesPage() {
               compliance for you — at a transparent commission.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild variant="hero"><Link to="/contact">Talk to staffing <ArrowRight className="h-4 w-4" /></Link></Button>
+              <Button asChild variant="hero"><Link to="/staffing">Request staff <ArrowRight className="h-4 w-4" /></Link></Button>
               <Button asChild variant="outline"><Link to="/pricing">View pricing</Link></Button>
             </div>
           </div>
@@ -83,6 +85,7 @@ function CompaniesPage() {
           </ol>
         </div>
       </section>
+      )}
 
       <section className="container-leaf pb-24">
         <div className="rounded-3xl gradient-leaf text-primary-foreground p-10 md:p-14 grid md:grid-cols-2 gap-10">
@@ -104,5 +107,5 @@ function CompaniesPage() {
 function Page() {
   const built = Route.useLoaderData();
   const original = Route.useSearch() as { original?: unknown };
-  return built && !original.original ? <BlockPage blocks={built.blocks} /> : <CompaniesPage />;
+  return <AddedSections.Provider value={built && !original.original ? built.blocks : []}><CompaniesPage /></AddedSections.Provider>;
 }

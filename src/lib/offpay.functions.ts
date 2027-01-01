@@ -75,3 +75,34 @@ export const checkPayments = createServerFn({ method: "POST" })
     }
     return { activated };
   });
+
+export const startStaffing = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: unknown) => {
+    const i = input as { roles?: string; headcount?: number; details?: string };
+    return { roles: String(i?.roles ?? "").slice(0, 300), headcount: Math.floor(Number(i?.headcount)) || 0, details: String(i?.details ?? "").slice(0, 3000) };
+  })
+  .handler(async ({ data, context }) => {
+    const db = await admin();
+    const { data: setting } = await db.from("site_content").select("data").eq("key", "staffing").maybeSingle();
+    const amount = Number(setting?.data?.price);
+    if (!setting?.data?.on || !(amount > 0)) throw new Error("Staffing is not available at the moment.");
+    const { data: me } = await db.from("profiles").select("account_type,company_name,full_name").eq("id", context.userId).single();
+    if (me?.account_type !== "company") throw new Error("Only company accounts can request staff.");
+    if (!data.roles || data.headcount < 1) throw new Error("Say which roles and how many people you need.");
+    const request = await db.from("staffing_requests").insert({
+      ...data, amount, company_id: context.userId, company: me.company_name ?? me.full_name,
+    }).select("id").single();
+    if (request.error) throw new Error(request.error.message);
+    const reference = `leaf-staff-${crypto.randomUUID()}`;
+    const { error } = await db.from("payments").insert({ reference, amount, user_id: context.userId, staffing_request_id: request.data.id });
+    if (error) throw new Error(error.message);
+    const origin = new URL(getRequest().url).origin;
+    const charge = await offpay("/charges", {
+      reference,
+      amount,
+      narration: "LEAF staffing request",
+      ...(origin.startsWith("https://") ? { returnUrl: `${origin}/staffing` } : {}),
+    });
+    return { checkoutUrl: charge.checkoutUrl! };
+  });

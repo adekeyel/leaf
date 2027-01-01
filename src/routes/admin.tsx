@@ -302,7 +302,7 @@ function AdminDashboard() {
                       <td className="px-4 py-2">{job?.title ?? a.job_id.slice(0, 8)}</td>
                       <td className="px-4 py-2"><Badge variant="secondary">{a.status}</Badge></td>
                       <td className="px-4 py-2 text-muted-foreground">{new Date(a.created_at).toLocaleDateString()}</td>
-                      <td className="px-4 py-2 text-right"><AdminApplicant applicantId={a.applicant_id} sent={(a as { cv_snapshot?: Record<string, any> }).cv_snapshot} coverNote={(a as { cover_note?: string | null }).cover_note} /></td>
+                      <td className="px-4 py-2 text-right"><AdminApplicant applicantId={a.applicant_id} jobId={a.job_id} sent={(a as { cv_snapshot?: Record<string, any> }).cv_snapshot} coverNote={(a as { cover_note?: string | null }).cover_note} /></td>
                     </tr>
                   );
                 })}

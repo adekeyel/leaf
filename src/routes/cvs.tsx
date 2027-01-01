@@ -24,11 +24,11 @@ function MyCvs() {
   const load = async () => {
     const [list, me] = await Promise.all([
       db.from("applicant_cvs").select("*").order("created_at"),
-      db.from("profiles").select("subscription_tier").eq("id", user!.id).single(),
+      db.rpc("my_features"),
     ]);
     if (list.error) toast.error(list.error.message);
     setCvs(list.data ?? []);
-    setFree(me.data?.subscription_tier === "free");
+    setFree(!me.data?.includes("multi_cv"));
   };
   useEffect(() => { if (user?.id) void load(); }, [user?.id]);
 

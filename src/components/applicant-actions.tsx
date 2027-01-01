@@ -1,14 +1,12 @@
-import { useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { ApplicantManage } from "@/components/applicant-manage";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/lib/auth";
-import { ensureConversation } from "@/lib/messaging";
 import { getCvSignedUrl } from "@/lib/profile";
 
 export function ApplicantActions({ applicantId, jobId }: { applicantId: string; jobId: string }) {
-  const { user } = useAuth();
-  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
 
   const viewCv = async () => {
     const tab = window.open("", "_blank"); // opened now so it isn't blocked as a popup
@@ -23,20 +21,19 @@ export function ApplicantActions({ applicantId, jobId }: { applicantId: string; 
     }
   };
 
-  const message = async () => {
-    if (!user) return;
-    try {
-      const c = await ensureConversation({ employerId: user.id, candidateId: applicantId, jobId });
-      void navigate({ to: "/messages", search: { c } });
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Could not start a conversation.");
-    }
-  };
-
   return (
     <>
       <Button variant="outline" size="sm" className="h-8 px-2 text-xs" onClick={() => void viewCv()}>View CV</Button>
-      <Button variant="outline" size="sm" className="h-8 px-2 text-xs" onClick={() => void message()}>Message</Button>
+      <Button variant="hero" size="sm" className="h-8 px-2 text-xs" onClick={() => setOpen(true)}>Manage</Button>
+      {open && (
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4" onClick={() => setOpen(false)}>
+          <div className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-card p-6 text-left" onClick={(e) => e.stopPropagation()}>
+            <h2 className="mb-3 text-xl">Manage applicant</h2>
+            <ApplicantManage applicantId={applicantId} jobId={jobId} />
+            <Button variant="ghost" className="mt-3" onClick={() => setOpen(false)}>Close</Button>
+          </div>
+        </div>
+      )}
     </>
   );
 }

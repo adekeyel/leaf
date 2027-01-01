@@ -1,6 +1,7 @@
+import { ContactDetails } from "@/components/contact-details";
 import { Captcha } from "@/components/captcha";
 import { loadPage } from "@/lib/blocks";
-import { BlockPage } from "@/components/block-page";
+import { AddedSections } from "@/components/added-sections";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -210,6 +211,7 @@ function SupportPage() {
           </div>
         </div>
       </section>
+      <ContactDetails />
     </SiteLayout>
   );
 }
@@ -230,5 +232,5 @@ function Field(props: React.InputHTMLAttributes<HTMLInputElement> & { label: str
 function Page() {
   const built = Route.useLoaderData();
   const original = Route.useSearch() as { original?: unknown };
-  return built && !original.original ? <BlockPage blocks={built.blocks} /> : <SupportPage />;
+  return <AddedSections.Provider value={built && !original.original ? built.blocks : []}><SupportPage /></AddedSections.Provider>;
 }

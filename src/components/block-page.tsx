@@ -29,13 +29,13 @@ function ContactForm() {
   );
 }
 
-export function BlockPage({ blocks }: { blocks: Block[] }) {
+export function Blocks({ blocks, first = false }: { blocks: Block[]; first?: boolean }) {
   return (
-    <SiteLayout>
+    <>
       {blocks.map((b, i) => (
         <section key={b.id} className={i % 2 ? "bg-muted/40" : ""}>
           <div className="container-leaf py-14">
-            {b.title && (i === 0 ? <h1 className="text-4xl md:text-5xl">{accent(b.title)}</h1> : <h2 className="text-3xl">{accent(b.title)}</h2>)}
+            {b.title && (first && i === 0 ? <h1 className="text-4xl md:text-5xl">{accent(b.title)}</h1> : <h2 className="text-3xl">{accent(b.title)}</h2>)}
             {b.text && <p className="mt-3 max-w-3xl whitespace-pre-line text-muted-foreground">{b.text}</p>}
             {safeUrl(b.image) && <img src={b.image} alt={b.title.replaceAll("*", "")} className="mt-6 max-h-[28rem] w-full rounded-2xl object-cover" />}
             {b.cards && (
@@ -56,6 +56,14 @@ export function BlockPage({ blocks }: { blocks: Block[] }) {
           </div>
         </section>
       ))}
+    </>
+  );
+}
+
+export function BlockPage({ blocks }: { blocks: Block[] }) {
+  return (
+    <SiteLayout>
+      <Blocks blocks={blocks} first />
     </SiteLayout>
   );
 }

@@ -95,7 +95,7 @@ function JobDetail() {
               </div>
             )}
             <CvPicker jobId={jobId} userId={user?.id} value={cvId} onChange={setCvId} />
-            <div className="mt-6 flex gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Button variant="hero" size="lg" disabled={applying} onClick={apply}>{applying ? "Applying…" : "Apply with LEAF"}</Button>
               <SaveJobButton jobId={jobId} />
               <Button variant="ghost" size="lg" onClick={() => { void navigator.clipboard.writeText(window.location.href); toast.success("Link copied"); }}><Share2 className="mr-1.5 h-4 w-4" />Share</Button>

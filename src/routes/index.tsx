@@ -1,5 +1,5 @@
 import { loadPage } from "@/lib/blocks";
-import { BlockPage } from "@/components/block-page";
+import { AddedSections } from "@/components/added-sections";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin, Search } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -112,5 +112,5 @@ function Landing() {
 function Page() {
   const built = Route.useLoaderData();
   const original = Route.useSearch() as { original?: unknown };
-  return built && !original.original ? <BlockPage blocks={built.blocks} /> : <Landing />;
+  return <AddedSections.Provider value={built && !original.original ? built.blocks : []}><Landing /></AddedSections.Provider>;
 }

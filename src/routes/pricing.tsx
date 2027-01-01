@@ -1,5 +1,6 @@
+import { useStaffing } from "@/lib/staffing";
 import { loadPage } from "@/lib/blocks";
-import { BlockPage } from "@/components/block-page";
+import { AddedSections } from "@/components/added-sections";
 import { useEffect, useState } from "react";
 import { fetchPlans, naira, type Plan } from "@/lib/plans";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -57,6 +58,7 @@ function PlanCard({ p }: { p: { name: string; price: string; per: string; featur
 }
 
 function PricingPage() {
+  const staffingOn = useStaffing()?.on;
   const [plans, setPlans] = useState<Plan[]>([]);
   useEffect(() => { void fetchPlans().then((all) => setPlans(all.filter((p) => p.active))).catch(() => {}); }, []);
   const seekerPlans = plans.filter((p) => p.audience === "talent").map(card);
@@ -92,7 +94,7 @@ function PricingPage() {
       <section className="container-leaf pb-24">
         <div className="rounded-3xl gradient-leaf text-primary-foreground p-10 md:p-14 text-center">
           <h2 className="text-3xl md:text-4xl max-w-2xl mx-auto">Need something custom?</h2>
-          <p className="mt-4 text-primary-foreground/85">Talk to our team about enterprise licensing, staffing partnerships and integrations.</p>
+          <p className="mt-4 text-primary-foreground/85">Talk to our team about enterprise licensing{staffingOn ? ", staffing partnerships" : ""} and integrations.</p>
           <Button asChild variant="soft" size="lg" className="mt-8"><Link to="/contact">Contact sales <ArrowRight className="h-4 w-4" /></Link></Button>
         </div>
       </section>
@@ -103,5 +105,5 @@ function PricingPage() {
 function Page() {
   const built = Route.useLoaderData();
   const original = Route.useSearch() as { original?: unknown };
-  return built && !original.original ? <BlockPage blocks={built.blocks} /> : <PricingPage />;
+  return <AddedSections.Provider value={built && !original.original ? built.blocks : []}><PricingPage /></AddedSections.Provider>;
 }

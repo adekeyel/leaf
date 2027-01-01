@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { toast } from "sonner";
+import { ApplicantManage } from "@/components/applicant-manage";
 import { Button } from "@/components/ui/button";
 import { db } from "@/lib/plans";
 import { getCvSignedUrl } from "@/lib/profile";
 
-export function AdminApplicant({ applicantId, coverNote, sent }: { applicantId: string; coverNote?: string | null; sent?: Record<string, any> | null }) {
+export function AdminApplicant({ applicantId, jobId, coverNote, sent }: { applicantId: string; jobId: string; coverNote?: string | null; sent?: Record<string, any> | null }) {
   const [p, setP] = useState<Record<string, any> | null>(null);
   const [cvUrl, setCvUrl] = useState<string | null>(null);
 
@@ -33,6 +34,7 @@ export function AdminApplicant({ applicantId, coverNote, sent }: { applicantId: 
                 <div key={label}><dt className="text-xs text-muted-foreground">{label}</dt><dd className="whitespace-pre-wrap">{String(value || "Not provided")}</dd></div>
               ))}
             </dl>
+            <div className="mt-4"><ApplicantManage applicantId={applicantId} jobId={jobId} /></div>
             <div className="mt-6 flex items-center justify-between gap-2">
               {cvUrl ? <Button asChild variant="hero"><a href={cvUrl} target="_blank" rel="noreferrer">View CV</a></Button>
                 : <span className="text-sm text-muted-foreground">{p.cv_url ? "The CV could not be opened." : "No CV uploaded."}</span>}

@@ -1,3 +1,4 @@
+import { useStaffing } from "@/lib/staffing";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X, Leaf } from "lucide-react";
@@ -15,6 +16,7 @@ const nav = [
 ];
 
 export function SiteHeader() {
+  const staffingOn = useStaffing()?.on;
   const [open, setOpen] = useState(false);
   const { user, signOut } = useAuth();
   const dashboardTo = user ? homeFor(user) : "/signin";
@@ -32,7 +34,7 @@ export function SiteHeader() {
           LEAF
         </Link>
         <nav className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
-          {nav.map((n) => (
+          {[...nav, ...(staffingOn ? [{ to: "/staffing" as never, label: "Staffing" }] : [])].map((n) => (
             <Link
               key={n.to}
               to={n.to}
@@ -63,7 +65,7 @@ export function SiteHeader() {
       {open && (
         <div className="md:hidden border-t border-border/60 bg-background">
           <div className="container-leaf py-4 flex flex-col gap-4">
-            {nav.map((n) => (
+            {[...nav, ...(staffingOn ? [{ to: "/staffing" as never, label: "Staffing" }] : [])].map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="text-sm text-muted-foreground">
                 {n.label}
               </Link>

@@ -1,5 +1,5 @@
 import { loadPage } from "@/lib/blocks";
-import { BlockPage } from "@/components/block-page";
+import { AddedSections } from "@/components/added-sections";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Briefcase, Users, Wallet, ShieldCheck, BarChart3, Brain,
@@ -105,5 +105,5 @@ function PlatformPage() {
 function Page() {
   const built = Route.useLoaderData();
   const original = Route.useSearch() as { original?: unknown };
-  return built && !original.original ? <BlockPage blocks={built.blocks} /> : <PlatformPage />;
+  return <AddedSections.Provider value={built && !original.original ? built.blocks : []}><PlatformPage /></AddedSections.Provider>;
 }

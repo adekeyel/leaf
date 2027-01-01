@@ -39,7 +39,7 @@ export function AdminSections() {
   return (
     <div className="space-y-4">
       <div className="flex gap-2">
-        {(["home", "faq", "contact", "footer"] as const).map((s) => (
+        {(["home", "faq", "footer"] as const).map((s) => (
           <Button key={s} variant={s === section ? "hero" : "outline"} onClick={() => setSection(s)}>{{ home: "Home page", faq: "FAQ", contact: "Contact cards", footer: "Footer" }[s]}</Button>
         ))}
       </div>

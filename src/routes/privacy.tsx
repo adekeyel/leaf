@@ -1,5 +1,5 @@
 import { loadPage } from "@/lib/blocks";
-import { BlockPage } from "@/components/block-page";
+import { AddedSections } from "@/components/added-sections";
 import { CmsPage } from "@/components/cms-page";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageHero } from "@/components/site-layout";
@@ -35,5 +35,5 @@ function Privacy() {
 function Page() {
   const built = Route.useLoaderData();
   const original = Route.useSearch() as { original?: unknown };
-  return built && !original.original ? <BlockPage blocks={built.blocks} /> : <CmsPage slug="privacy" fallback={<Privacy />} />;
+  return <AddedSections.Provider value={built && !original.original ? built.blocks : []}><CmsPage slug="privacy" fallback={<Privacy />} /></AddedSections.Provider>;
 }

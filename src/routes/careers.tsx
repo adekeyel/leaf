@@ -1,5 +1,6 @@
+import { ContactDetails } from "@/components/contact-details";
 import { loadPage } from "@/lib/blocks";
-import { BlockPage } from "@/components/block-page";
+import { AddedSections } from "@/components/added-sections";
 import { CareerOpenings } from "@/components/career-openings";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
@@ -246,6 +247,7 @@ function CareersPage() {
           </div>
         </div>
       </section>
+      <ContactDetails />
     </SiteLayout>
   );
 }
@@ -253,5 +255,5 @@ function CareersPage() {
 function Page() {
   const built = Route.useLoaderData();
   const original = Route.useSearch() as { original?: unknown };
-  return built && !original.original ? <BlockPage blocks={built.blocks} /> : <CareersPage />;
+  return <AddedSections.Provider value={built && !original.original ? built.blocks : []}><CareersPage /></AddedSections.Provider>;
 }
