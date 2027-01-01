@@ -19,9 +19,11 @@ function MyCvs() {
   const parse = useServerFn(aiParseCvFile);
   const [cvs, setCvs] = useState<Array<Record<string, any>>>([]);
   const [free, setFree] = useState(true);
+  const [profileCv, setProfileCv] = useState<{ cv_url: string; cv_filename: string | null } | null>(null);
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const load = async () => {
+    void db.from("profiles").select("cv_url,cv_filename").eq("id", user!.id).maybeSingle().then(({ data }: any) => setProfileCv(data?.cv_url ? data : null));
     const [list, me] = await Promise.all([
       db.from("applicant_cvs").select("*").order("created_at"),
       db.rpc("my_features"),
@@ -71,6 +73,12 @@ function MyCvs() {
           <Input value={name} onChange={(e) => setName(e.target.value)} aria-label="CV name" placeholder="Name this CV, e.g. Customer service" />
           <input type="file" accept=".pdf,.docx" aria-label="CV file" disabled={busy} onChange={(e) => { void add(e.target.files?.[0]); e.target.value = ""; }} />
           {busy && <p className="text-sm text-muted-foreground">Reading your CV…</p>}
+        </div>
+      )}
+      {profileCv && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-5">
+          <div><h2 className="text-lg">CV on your profile</h2><p className="text-sm text-muted-foreground">{profileCv.cv_filename ?? "Uploaded CV"}. Sent when you apply without choosing another.</p></div>
+          <Button size="sm" variant="outline" onClick={() => void view(profileCv.cv_url)}>View</Button>
         </div>
       )}
       <div className="grid gap-4 md:grid-cols-3">

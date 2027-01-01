@@ -84,6 +84,19 @@ function DashboardLayoutInner({ role, title, description, actions, children }: P
     void navigate({ to: "/signin" });
   };
 
+  // Admins keep an admin view on shared pages instead of the job seeker menu
+  if (user?.isSuperAdmin && ["/messages", "/notifications", "/interviews"].includes(pathname)) {
+    return (
+      <div className="min-h-screen bg-muted/40">
+        <header className="flex items-center gap-4 bg-foreground px-4 py-3 text-background">
+          <span className="font-display text-lg">LEAF Admin</span>
+          <Link to="/admin" className="text-sm underline">Back to admin</Link>
+        </header>
+        <main className="p-4 md:p-8"><h1 className="mb-4 text-2xl">{title}</h1>{children}</main>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen flex bg-muted/30">
       {/* Sidebar */}

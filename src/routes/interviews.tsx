@@ -30,6 +30,7 @@ export const Route = createFileRoute("/interviews")({
 
 function InterviewsPage() {
   const { user } = useAuth();
+  const [roles, setRoles] = useState<Record<string, { title: string; company: string }>>({});
   const role = user?.role ?? "talent";
   const [items, setItems] = useState<Interview[]>([]);
   const [loading, setLoading] = useState(true);
@@ -43,6 +44,7 @@ function InterviewsPage() {
 
   const load = async () => {
     if (!user?.id) return;
+    void (supabase as any).rpc("my_interview_jobs").then(({ data }: any) => setRoles(Object.fromEntries((data ?? []).map((r: any) => [r.interview_id, r]))));
     const q = supabase.from("interviews").select("*").order("scheduled_at", { ascending: true });
     const { data } = role === "company"
       ? await q.eq("employer_id", user.id)
@@ -132,6 +134,8 @@ function InterviewsPage() {
           {items.map((i) => (
             <li key={i.id} className="rounded-2xl border border-border bg-card p-5">
               <div className="flex flex-wrap justify-between gap-2">
+                <p className="text-lg font-semibold">{roles[i.id]?.title ?? "Interview"}</p>
+                <p className="text-sm font-medium text-primary">{roles[i.id]?.company}</p>
                 <p className="font-display">{new Date(i.scheduled_at).toLocaleString()}</p>
                 <span className="text-sm text-muted-foreground">{i.status}</span>
               </div>

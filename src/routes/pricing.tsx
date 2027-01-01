@@ -27,7 +27,7 @@ const card = (p: Plan): Card => {
   return {
     name: p.name,
     price: free ? "₦0" : p.price_ngn ? naira(p.price_ngn) : "Custom",
-    per: free ? "/forever" : p.price_ngn ? `/${p.duration_days} days` : "",
+    per: free ? (p.duration_days >= 36500 ? "/forever" : `/${p.duration_days} days`) : p.price_ngn ? `/${p.duration_days} days` : "",
     features: p.features,
     cta: free ? "Get started" : p.price_ngn ? "Choose plan" : "Contact sales",
   };

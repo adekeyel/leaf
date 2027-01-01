@@ -28,16 +28,16 @@ export function SiteFooter() {
   }, []);
   return (
     <footer className="border-t border-border bg-card/40">
-      <div className="container-leaf py-14 grid md:grid-cols-6 gap-8">
-        <div className="md:col-span-2">
+      <div className="container-leaf py-8 grid grid-cols-2 md:grid-cols-6 gap-x-6 gap-y-5">
+        <div className="col-span-2 md:col-span-2">
           <Link to="/" className="flex items-center gap-2 font-display text-xl font-semibold">
             <span className="grid place-items-center h-9 w-9 rounded-xl gradient-leaf text-primary-foreground"><Leaf className="h-5 w-5" /></span>
             LEAF
           </Link>
-          <p className="mt-4 text-sm text-muted-foreground max-w-sm">
+          <p className="mt-2 text-xs text-muted-foreground max-w-sm">
             {content.blurb}
           </p>
-          <address className="mt-4 max-w-sm space-y-1 text-sm not-italic text-muted-foreground">
+          <address className="mt-2 max-w-sm space-y-0.5 text-xs not-italic text-muted-foreground">
             <p><a href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a></p>
             <p><a href={`mailto:${CONTACT.info}`}>{CONTACT.info}</a></p>
             <p>{CONTACT.address}</p>
@@ -47,7 +47,7 @@ export function SiteFooter() {
         {cols.map((c) => (
           <div key={c.title}>
             <h4 className="font-display text-sm font-semibold">{c.title}</h4>
-            <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+            <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
               {c.links.map((l) => (
                 <li key={l.to}><a href={l.to} className="hover:text-foreground">{l.label}</a></li>
               ))}
@@ -61,7 +61,7 @@ export function SiteFooter() {
         </div>
       )}
       <div className="border-t border-border">
-        <div className="container-leaf py-6 flex flex-col sm:flex-row gap-3 items-center justify-between text-xs text-muted-foreground">
+        <div className="container-leaf py-3 flex flex-col sm:flex-row gap-3 items-center justify-between text-xs text-muted-foreground">
           <p>© {new Date().getFullYear()} LEAF — a product of 4GO Technology LTD. All rights reserved.</p>
           <p className="flex items-center gap-2"><Globe2 className="h-3.5 w-3.5" /> Available worldwide</p>
         </div>

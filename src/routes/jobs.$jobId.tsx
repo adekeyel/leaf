@@ -117,7 +117,10 @@ function JobDetail() {
 
           <div className="rounded-2xl border border-border bg-card p-6">
             <h2 className="font-display text-xl mb-2">About the role</h2>
-            <div className="whitespace-pre-wrap text-sm text-muted-foreground">{job.description ?? "No description provided."}</div>
+            <div className="whitespace-pre-wrap text-sm text-muted-foreground">{(job.description ?? "No description provided.").split("\n").map((line: string, n: number) =>
+                /^[A-Z][A-Z ]{3,}$/.test(line.trim())
+                  ? <h3 key={n} className="mt-2 text-base font-semibold text-foreground">{line.trim().charAt(0) + line.trim().slice(1).toLowerCase()}</h3>
+                  : <span key={n}>{line}{"\n"}</span>)}</div>
           </div>
         </div>
 
