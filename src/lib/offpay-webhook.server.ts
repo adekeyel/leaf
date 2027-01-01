@@ -35,7 +35,7 @@ export async function handleOffpayWebhook(request: Request): Promise<Response> {
   if (!payment || payment.status !== "pending") return new Response("Nothing to do");
 
   // The notification only prompts a check: OffPay's own record decides
-  const res = await fetch(`https://offpay.4go.com.ng/api/v1/charges/${encodeURIComponent(reference)}`, {
+  const res = await fetch(`https://offpay.arojahroyaltheatre.com.ng/api/v1/charges/${encodeURIComponent(reference)}`, {
     headers: { Authorization: `Bearer ${key}` },
     signal: AbortSignal.timeout(7000),
   });

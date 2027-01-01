@@ -3,7 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-const BASE = "https://offpay.4go.com.ng/api/v1";
+const BASE = "https://offpay.arojahroyaltheatre.com.ng/api/v1";
 
 async function offpay(path: string, body?: unknown) {
   const key = process.env.OFFPAY_SECRET_KEY;
