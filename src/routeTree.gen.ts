@@ -38,6 +38,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RecruitingRouteImport } from './routes/recruiting'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as SignupRouteImport } from './routes/signup'
@@ -56,6 +57,7 @@ import { Route as CompanyPayrollRouteImport } from './routes/company.payroll'
 import { Route as CompanyPipelineRouteImport } from './routes/company.pipeline'
 import { Route as CompanySeatsRouteImport } from './routes/company.seats'
 import { Route as CompanyWorkforceRouteImport } from './routes/company.workforce'
+import { Route as FindTermRouteImport } from './routes/find.$term'
 import { Route as JobsJobIdRouteImport } from './routes/jobs.$jobId'
 import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as CompanyJobsNewRouteImport } from './routes/company.jobs.new'
@@ -205,6 +207,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -295,6 +302,11 @@ const CompanyWorkforceRoute = CompanyWorkforceRouteImport.update({
   path: '/workforce',
   getParentRoute: () => CompanyRoute,
 } as any)
+const FindTermRoute = FindTermRouteImport.update({
+  id: '/find/$term',
+  path: '/find/$term',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JobsJobIdRoute = JobsJobIdRouteImport.update({
   id: '/$jobId',
   path: '/$jobId',
@@ -341,6 +353,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/recruiting': typeof RecruitingRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/reviews': typeof ReviewsRoute
   '/settings': typeof SettingsRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
@@ -359,6 +372,7 @@ export interface FileRoutesByFullPath {
   '/company/pipeline': typeof CompanyPipelineRoute
   '/company/seats': typeof CompanySeatsRoute
   '/company/workforce': typeof CompanyWorkforceRoute
+  '/find/$term': typeof FindTermRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
   '/p/$slug': typeof PSlugRoute
   '/company/jobs/new': typeof CompanyJobsNewRoute
@@ -393,6 +407,7 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/recruiting': typeof RecruitingRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/reviews': typeof ReviewsRoute
   '/settings': typeof SettingsRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
@@ -411,6 +426,7 @@ export interface FileRoutesByTo {
   '/company/pipeline': typeof CompanyPipelineRoute
   '/company/seats': typeof CompanySeatsRoute
   '/company/workforce': typeof CompanyWorkforceRoute
+  '/find/$term': typeof FindTermRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
   '/p/$slug': typeof PSlugRoute
   '/company/jobs/new': typeof CompanyJobsNewRoute
@@ -446,6 +462,7 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/recruiting': typeof RecruitingRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/reviews': typeof ReviewsRoute
   '/settings': typeof SettingsRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
@@ -464,6 +481,7 @@ export interface FileRoutesById {
   '/company/pipeline': typeof CompanyPipelineRoute
   '/company/seats': typeof CompanySeatsRoute
   '/company/workforce': typeof CompanyWorkforceRoute
+  '/find/$term': typeof FindTermRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
   '/p/$slug': typeof PSlugRoute
   '/company/jobs/new': typeof CompanyJobsNewRoute
@@ -500,6 +518,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/recruiting'
     | '/reset-password'
+    | '/reviews'
     | '/settings'
     | '/signin'
     | '/signup'
@@ -518,6 +537,7 @@ export interface FileRouteTypes {
     | '/company/pipeline'
     | '/company/seats'
     | '/company/workforce'
+    | '/find/$term'
     | '/jobs/$jobId'
     | '/p/$slug'
     | '/company/jobs/new'
@@ -552,6 +572,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/recruiting'
     | '/reset-password'
+    | '/reviews'
     | '/settings'
     | '/signin'
     | '/signup'
@@ -570,6 +591,7 @@ export interface FileRouteTypes {
     | '/company/pipeline'
     | '/company/seats'
     | '/company/workforce'
+    | '/find/$term'
     | '/jobs/$jobId'
     | '/p/$slug'
     | '/company/jobs/new'
@@ -604,6 +626,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/recruiting'
     | '/reset-password'
+    | '/reviews'
     | '/settings'
     | '/signin'
     | '/signup'
@@ -622,6 +645,7 @@ export interface FileRouteTypes {
     | '/company/pipeline'
     | '/company/seats'
     | '/company/workforce'
+    | '/find/$term'
     | '/jobs/$jobId'
     | '/p/$slug'
     | '/company/jobs/new'
@@ -657,6 +681,7 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   RecruitingRoute: typeof RecruitingRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ReviewsRoute: typeof ReviewsRoute
   SettingsRoute: typeof SettingsRoute
   SigninRoute: typeof SigninRoute
   SignupRoute: typeof SignupRoute
@@ -665,6 +690,7 @@ export interface RootRouteChildren {
   TalentRoute: typeof TalentRoute
   TermsRoute: typeof TermsRoute
   UpgradeRoute: typeof UpgradeRoute
+  FindTermRoute: typeof FindTermRoute
   PSlugRoute: typeof PSlugRoute
 }
 
@@ -873,6 +899,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
@@ -999,6 +1032,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompanyWorkforceRouteImport
       parentRoute: typeof CompanyRoute
     }
+    '/find/$term': {
+      id: '/find/$term'
+      path: '/find/$term'
+      fullPath: '/find/$term'
+      preLoaderRoute: typeof FindTermRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/jobs/$jobId': {
       id: '/jobs/$jobId'
       path: '/$jobId'
@@ -1104,6 +1144,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   RecruitingRoute: RecruitingRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ReviewsRoute: ReviewsRoute,
   SettingsRoute: SettingsRoute,
   SigninRoute: SigninRoute,
   SignupRoute: SignupRoute,
@@ -1112,6 +1153,7 @@ const rootRouteChildren: RootRouteChildren = {
   TalentRoute: TalentRoute,
   TermsRoute: TermsRoute,
   UpgradeRoute: UpgradeRoute,
+  FindTermRoute: FindTermRoute,
   PSlugRoute: PSlugRoute,
 }
 export const routeTree = rootRouteImport
