@@ -44,6 +44,10 @@ export default {
         const { handleOffpayWebhook } = await import("./lib/offpay-webhook.server");
         return await handleOffpayWebhook(request);
       }
+      if (new URL(request.url).pathname === "/api/push") {
+        const { handlePush } = await import("./lib/push.server");
+        return await handlePush(request);
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

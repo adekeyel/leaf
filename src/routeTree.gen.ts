@@ -41,6 +41,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as StaffingRouteImport } from './routes/staffing'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as TalentRouteImport } from './routes/talent'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -219,6 +220,11 @@ const SignupRoute = SignupRouteImport.update({
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StaffingRoute = StaffingRouteImport.update({
+  id: '/staffing',
+  path: '/staffing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SupportRoute = SupportRouteImport.update({
   id: '/support',
   path: '/support',
@@ -338,6 +344,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
+  '/staffing': typeof StaffingRoute
   '/support': typeof SupportRoute
   '/talent': typeof TalentRoute
   '/terms': typeof TermsRoute
@@ -389,6 +396,7 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
+  '/staffing': typeof StaffingRoute
   '/support': typeof SupportRoute
   '/talent': typeof TalentRoute
   '/terms': typeof TermsRoute
@@ -441,6 +449,7 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
+  '/staffing': typeof StaffingRoute
   '/support': typeof SupportRoute
   '/talent': typeof TalentRoute
   '/terms': typeof TermsRoute
@@ -494,6 +503,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/signin'
     | '/signup'
+    | '/staffing'
     | '/support'
     | '/talent'
     | '/terms'
@@ -545,6 +555,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/signin'
     | '/signup'
+    | '/staffing'
     | '/support'
     | '/talent'
     | '/terms'
@@ -596,6 +607,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/signin'
     | '/signup'
+    | '/staffing'
     | '/support'
     | '/talent'
     | '/terms'
@@ -648,6 +660,7 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   SigninRoute: typeof SigninRoute
   SignupRoute: typeof SignupRoute
+  StaffingRoute: typeof StaffingRoute
   SupportRoute: typeof SupportRoute
   TalentRoute: typeof TalentRoute
   TermsRoute: typeof TermsRoute
@@ -881,6 +894,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/staffing': {
+      id: '/staffing'
+      path: '/staffing'
+      fullPath: '/staffing'
+      preLoaderRoute: typeof StaffingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/support': {
       id: '/support'
       path: '/support'
@@ -1087,6 +1107,7 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   SigninRoute: SigninRoute,
   SignupRoute: SignupRoute,
+  StaffingRoute: StaffingRoute,
   SupportRoute: SupportRoute,
   TalentRoute: TalentRoute,
   TermsRoute: TermsRoute,
