@@ -56,6 +56,7 @@ export function SiteFooter() {
       <div className="border-t border-background/15">
         <div className="container-leaf flex flex-wrap items-center gap-x-4 gap-y-1 py-3 text-xs opacity-60">
           <p className="mr-auto">© {new Date().getFullYear()} LEAF, a product of 4GO Technology LTD · CAC Reg. No. {CONTACT.cac}</p>
+          <a href="/reviews" className={link}>User reviews</a>
           {pages.map((p) => <a key={p.slug} href={["privacy", "terms", "about"].includes(p.slug) ? `/${p.slug}` : `/p/${p.slug}`} className={link}>{p.title}</a>)}
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { RelatedJobs } from "@/components/related-jobs";
 import { nested } from "@/components/nested";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
@@ -263,6 +264,8 @@ function JobsPage() {
           />
         </div>
       )}
+
+      {!loading && filtered.length === 0 && <RelatedJobs query={q} />}
 
       {filtered.length > 0 && (
         <div className="mt-4 grid md:grid-cols-2 gap-4">

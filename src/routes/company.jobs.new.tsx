@@ -25,7 +25,7 @@ function NewJob() {
   const { user } = useAuth();
   const [approved, setApproved] = useState<boolean | null>(null);
   const [f, setF] = useState({
-    title: "", industry: "", work_mode: "onsite", employment_type: "full_time", location: "",
+    title: "", industry: "", work_mode: "onsite", employment_type: "full_time", location: "", country: "",
     salary_min: "", salary_max: "", salary_currency: "NGN", min_experience: "", education_required: "",
     description: "", responsibilities: "", requirements: "", expectations: "", benefits: "", how: "",
   });
@@ -79,6 +79,7 @@ function NewJob() {
       employment_type: f.employment_type,
       type: label(f.employment_type),
       location: f.location,
+      country: f.country || null,
       salary: salary ? `${f.salary_currency} ${salary}` : null,
       salary_min: min,
       salary_max: max,
@@ -124,7 +125,8 @@ function NewJob() {
             <div className="sm:col-span-2">{field("Job title", <Input value={f.title} onChange={set("title")} required placeholder="e.g. Customer Service Officer" />)}</div>
             {field("Work mode", choice("work_mode", ["onsite", "remote", "hybrid"]))}
             {field("Employment type", choice("employment_type", ["full_time", "part_time", "contract", "freelance", "internship", "temporary", "volunteer"]))}
-            {field("Location", <Input value={f.location} onChange={set("location")} required placeholder="Lagos, Nigeria" />)}
+            {field("Location", <Input value={f.location} onChange={set("location")} required placeholder="City, e.g. London" />)}
+            {field("Country (empty if open worldwide)", <Input value={f.country} onChange={set("country")} placeholder="e.g. United Kingdom" />)}
             {field("Industry", <Input value={f.industry} onChange={set("industry")} placeholder="e.g. Banking" />)}
             {field("Minimum salary", <Input type="number" min={0} value={f.salary_min} onChange={set("salary_min")} />)}
             {field("Maximum salary", <Input type="number" min={0} value={f.salary_max} onChange={set("salary_max")} />)}

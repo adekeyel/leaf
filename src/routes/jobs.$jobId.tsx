@@ -1,5 +1,6 @@
+import { SITE } from "@/lib/seo";
 import { useSalary } from "@/components/currency";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, redirect, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { MapPin, Building2, Briefcase, Clock, Sparkles, Share2, CheckCircle2, Loader2 } from "lucide-react";
 import { PublicOrDashboard } from "@/components/public-layout";
@@ -27,17 +28,60 @@ type Job = {
 };
 
 export const Route = createFileRoute("/jobs/$jobId")({
-  head: () => ({ meta: [{ title: "Job details — LEAF" }] }),
+  // Loaded on the server so search engines can read the job
+  loader: async ({ params }) => {
+    const byId = /^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(params.jobId);
+    let job: any = null;
+    try {
+      const { data } = await (supabase as any).from("jobs").select("*").eq(byId ? "id" : "slug", params.jobId).eq("status", "published").maybeSingle();
+      job = data;
+    } catch {
+      return null;
+    }
+    // Old links with the long code move to the readable address
+    if (byId && job?.slug) throw redirect({ to: "/jobs/$jobId", params: { jobId: job.slug }, statusCode: 301 });
+    return job;
+  },
+  head: ({ loaderData: job, params }) => (job ? jobHead(job, params.jobId) : { meta: [{ title: "Job details — LEAF" }, { name: "robots", content: "noindex" }] }),
   component: JobDetail,
 });
 
+function jobHead(job: any, id: string) {
+  const name = `${job.title} at ${job.company || "LEAF"}`;
+  const description = String(job.description ?? name).replace(/\s+/g, " ").slice(0, 155);
+  const url = `${SITE}/jobs/${job.slug || id}`;
+  const country = job.country || String(job.location ?? "").split(",").slice(1).pop()?.trim();
+  const remote = job.work_mode === "remote";
+  const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const data = {
+    "@context": "https://schema.org/", "@type": "JobPosting", title: job.title, datePosted: job.created_at,
+    description: esc(String(job.description ?? name)).replace(/\n/g, "<br>"),
+    hiringOrganization: { "@type": "Organization", name: job.company || "LEAF" },
+    employmentType: ({ full_time: "FULL_TIME", part_time: "PART_TIME", contract: "CONTRACTOR", freelance: "CONTRACTOR", internship: "INTERN", temporary: "TEMPORARY", volunteer: "VOLUNTEER" } as Record<string, string>)[job.employment_type],
+    ...(remote
+      ? { jobLocationType: "TELECOMMUTE", ...(job.country ? { applicantLocationRequirements: { "@type": "Country", name: job.country } } : {}) }
+      : { jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: job.location, ...(country ? { addressCountry: country } : {}) } } }),
+    ...(job.salary_min ? { baseSalary: { "@type": "MonetaryAmount", currency: job.salary_currency || "NGN",
+      value: { "@type": "QuantitativeValue", minValue: Number(job.salary_min), maxValue: Number(job.salary_max || job.salary_min), unitText: "MONTH" } } } : {}),
+    url,
+  };
+  return {
+    meta: [{ title: `${name} | LEAF` }, { name: "description", content: description }, { property: "og:title", content: name }, { property: "og:description", content: description }],
+    links: [{ rel: "canonical", href: url }],
+    // "<" is escaped so job text can never close the script tag
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(data).replace(/</g, "\\u003c") }],
+  };
+}
+
 function JobDetail() {
-  const { jobId } = Route.useParams();
+  const { jobId: address } = Route.useParams();
+  const jobId: string = (Route.useLoaderData() as any)?.id ?? address;
   const { user } = useAuth();
   const [cvId, setCvId] = useState("");
-  const [job, setJob] = useState<Job | null>(null);
+  const initial = Route.useLoaderData() as Job | null;
+  const [job, setJob] = useState<Job | null>(initial);
   const salaryText = useSalary(job);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!initial);
   const [match, setMatch] = useState<{ score: number; summary: string; reasons: string[] } | null>(null);
   const [matching, setMatching] = useState(false);
   const [applying, setApplying] = useState(false);

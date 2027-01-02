@@ -21,7 +21,7 @@ const label = (s: string) => s.replace(/_/g, " ").replace(/^./, (c) => c.toUpper
 
 function toForm(job: Record<string, any> | null): Record<string, any> {
   const f: Record<string, any> = {
-    title: "", company: "", industry: "", location: "", salary_min: "", salary_max: "", min_experience: "",
+    title: "", company: "", industry: "", location: "", country: "", salary_min: "", salary_max: "", min_experience: "",
     work_mode: "onsite", employment_type: "full_time", salary_currency: "NGN", education_required: "", status: "published", on_careers: false,
   };
   Object.keys(f).forEach((k) => { if (job?.[k] != null) f[k] = job[k]; });
@@ -64,7 +64,7 @@ export function AdminJobs({ onChange, mine: own = false, forCompany }: { onChang
     const salary = [min, max].filter(Boolean).map((n) => n!.toLocaleString()).join(" - ");
     const job = editing!.job;
     const row = {
-      title: f.title, company: forCompany?.name ?? f.company, location: f.location, industry: f.industry || null,
+      title: f.title, company: forCompany?.name ?? f.company, location: f.location, country: f.country || null, industry: f.industry || null,
       tags: f.industry ? [f.industry] : [],
       work_mode: f.work_mode, employment_type: f.employment_type, type: label(f.employment_type),
       salary: salary ? `${f.salary_currency} ${salary}` : job?.salary_min || job?.salary_max ? null : (job?.salary ?? null),
@@ -103,7 +103,7 @@ export function AdminJobs({ onChange, mine: own = false, forCompany }: { onChang
           <div className="grid gap-4 sm:grid-cols-2">
             {field("title", "Job title", "text", true)}{!mine && field("company", "Company", "text", true)}
             {field("work_mode", "Work mode")}{field("employment_type", "Employment type")}
-            {field("location", "Location", "text", true)}{field("industry", "Industry")}
+            {field("location", "Location", "text", true)}{field("country", "Country (leave empty if open worldwide)")}{field("industry", "Industry")}
             {field("salary_min", "Minimum salary", "number")}{field("salary_max", "Maximum salary", "number")}
             {field("salary_currency", "Currency")}{field("min_experience", "Minimum years of experience", "number")}
             {field("education_required", "Education required")}{field("status", "Status")}

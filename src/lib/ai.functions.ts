@@ -1,3 +1,4 @@
+import { DOC_STYLE } from "@/lib/doc";
 // AI server functions powered by the Google Gemini API.
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
@@ -171,7 +172,7 @@ export const aiBuildCv = createServerFn({ method: "POST" })
       .eq("id", userId)
       .maybeSingle();
     if (!profile) throw new Error("Complete your profile first.");
-    const content = await callGateway(
+    const content = await callGateway(DOC_STYLE + 
       "You are an expert CV writer. Produce a complete, ATS-friendly CV in Markdown. Sections: name + contact header, Professional Summary, Core Skills, Experience (with impact bullets using metrics), Education. Never invent employers or dates that were not provided — if details are missing, write clear placeholders in [square brackets]. No emojis.",
       `TARGET ROLE: ${data.targetRole || "(not specified)"}\n\nPROFILE:\n${JSON.stringify(profile)}\n\nEXTRA NOTES / RAW EXPERIENCE:\n${data.extra || "(none)"}`,
     );
@@ -199,7 +200,7 @@ export const aiCoverLetter = createServerFn({ method: "POST" })
       .select("full_name,headline,bio,skills,years_experience,recent_employer,location")
       .eq("id", userId)
       .maybeSingle();
-    const content = await callGateway(
+    const content = await callGateway(DOC_STYLE + 
       `You write concise, specific cover letters (max 300 words) in a ${data.tone} tone. No clichés, no "I am writing to apply". Open with a concrete hook, evidence in the middle, a confident close. Plain text with paragraph breaks.`,
       `ROLE: ${data.jobTitle} at ${data.company || "the company"}\n\nJOB DESCRIPTION:\n${data.jobDescription || "(none)"}\n\nCANDIDATE:\n${JSON.stringify(profile ?? {})}`,
     );
@@ -276,7 +277,7 @@ export const aiOptimizeResume = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }) => {
     await assertProAccess(context.supabase as never, context.userId);
-    const raw = await callGateway(
+    const raw = await callGateway(DOC_STYLE + 
       'You optimise CVs for ATS parsing and recruiter scanning. Respond with ONLY JSON: {"ats_score":0-100,"issues":string[],"keywords_missing":string[],"optimized_cv":string}. optimized_cv is Markdown, never invents employers or dates.',
       `TARGET ROLE: ${data.targetRole || "(unspecified)"}\n\nTARGET JOB DESCRIPTION:\n${data.jobDescription || "(none)"}\n\nCV:\n${data.cv}`,
     );

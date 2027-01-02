@@ -2,6 +2,7 @@ import { AdminBuilder } from "@/components/admin-builder";
 import { AdminPageText } from "@/components/admin-page-text";
 import { AdminApplicant } from "@/components/admin-applicant";
 import { AdminTranslations } from "@/components/admin-translations";
+import { AdminReviews } from "@/components/admin-reviews";
 import { AdminSections } from "@/components/admin-sections";
 import { AdminJobs } from "@/components/admin-jobs";
 import { AdminPages } from "@/components/admin-content";
@@ -274,7 +275,7 @@ function AdminDashboard() {
 
         {/* Jobs */}
         <TabsContent value="jobs"><AdminJobs onChange={load} /></TabsContent>
-        <TabsContent value="content"><AdminSections /><AdminTranslations /></TabsContent>
+        <TabsContent value="content"><AdminReviews /><AdminSections /><AdminTranslations /></TabsContent>
         <TabsContent value="builder"><AdminBuilder /></TabsContent>
         <TabsContent value="pagetext"><AdminPageText /></TabsContent>
         <TabsContent value="pages"><AdminPages /></TabsContent>

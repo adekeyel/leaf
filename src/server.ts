@@ -48,6 +48,11 @@ export default {
         const { handlePush } = await import("./lib/push.server");
         return await handlePush(request);
       }
+      const path = new URL(request.url).pathname;
+      if (path === "/robots.txt" || path === "/sitemap.xml") {
+        const seo = await import("./lib/sitemap.server");
+        return await (path === "/robots.txt" ? seo.robots() : seo.sitemap());
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

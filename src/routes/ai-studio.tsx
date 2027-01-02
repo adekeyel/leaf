@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import {
-  FileText, Mail, MessageSquare, Compass, Sparkles, Loader2, Copy,
+  FileText, Mail, MessageSquare, Compass, Sparkles, Loader2,
   Gauge, Target, Coins,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -20,6 +20,7 @@ import {
   aiBuildCv, aiCoverLetter, aiInterviewCoach, aiCareerCoach,
   aiOptimizeResume, aiSkillsGap, aiSalaryRecommendation,
 } from "@/lib/ai.functions";
+import { AiDocument } from "@/components/ai-document";
 
 
 export const Route = createFileRoute("/ai-studio")({
@@ -36,28 +37,6 @@ export const Route = createFileRoute("/ai-studio")({
 
 function errMsg(e: unknown) {
   return e instanceof Error ? e.message : "Something went wrong. Try again.";
-}
-
-function ResultPanel({ text }: { text: string }) {
-  if (!text) return null;
-  return (
-    <div className="mt-6 rounded-2xl border border-border bg-muted/30 p-5">
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">AI output</p>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => {
-            void navigator.clipboard.writeText(text);
-            toast.success("Copied to clipboard");
-          }}
-        >
-          <Copy className="mr-1.5 h-3.5 w-3.5" /> Copy
-        </Button>
-      </div>
-      <pre className="mt-3 whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-foreground">{text}</pre>
-    </div>
-  );
 }
 
 function CvBuilder() {
@@ -102,7 +81,7 @@ function CvBuilder() {
         {busy ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <Sparkles className="mr-1.5 h-4 w-4" />}
         Generate CV
       </Button>
-      <ResultPanel text={out} />
+      <AiDocument text={out} name="my-cv" forProfile />
     </div>
   );
 }
@@ -147,7 +126,7 @@ function CoverLetter() {
         {busy ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <Sparkles className="mr-1.5 h-4 w-4" />}
         Write cover letter
       </Button>
-      <ResultPanel text={out} />
+      <AiDocument text={out} name="cover-letter" />
     </div>
   );
 }
@@ -291,7 +270,7 @@ function CareerCoach() {
         {busy ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <Compass className="mr-1.5 h-4 w-4" />}
         Get guidance
       </Button>
-      <ResultPanel text={out} />
+      <AiDocument text={out} name="leaf-document" />
     </div>
   );
 }
@@ -359,7 +338,7 @@ function ResumeOptimizer() {
               </ul>
             </div>
           </div>
-          <ResultPanel text={res.optimized_cv} />
+          <AiDocument text={res.optimized_cv} name="optimised-resume" forProfile />
         </div>
       )}
     </div>

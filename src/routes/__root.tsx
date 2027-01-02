@@ -81,6 +81,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "LEAF — AI Recruitment & Workforce Management" },
       { name: "description", content: "LEAF is an enterprise AI-powered recruitment, payroll, and workforce management platform connecting the right employer with the right employee, globally." },
       { name: "author", content: "4GO Technology LTD" },
+      { property: "og:site_name", content: "LEAF" },
+      { property: "og:image", content: "https://leaf.4go.com.ng/icon-512.png" },
       { property: "og:title", content: "LEAF — AI Recruitment & Workforce Management" },
       { property: "og:description", content: "LEAF is an enterprise AI-powered recruitment, payroll, and workforce management platform connecting the right employer with the right employee, globally." },
       { property: "og:type", content: "website" },
@@ -88,7 +90,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:title", content: "LEAF — AI Recruitment & Workforce Management" },
       { name: "twitter:description", content: "LEAF is an enterprise AI-powered recruitment, payroll, and workforce management platform connecting the right employer with the right employee, globally." },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({
+      "@context": "https://schema.org", "@type": "Organization", name: "LEAF", legalName: "4GO Technology LTD",
+      url: "https://leaf.4go.com.ng", logo: "https://leaf.4go.com.ng/icon-512.png", email: "info@4go.com.ng", telephone: "+2347067755717",
+    }) }],
     links: [
+      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/icon-192.png" },
       { rel: "stylesheet", href: appCss },

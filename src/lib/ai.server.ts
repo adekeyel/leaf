@@ -2,6 +2,8 @@
 const GATEWAY_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
 const DEFAULT_MODEL = "gemini-3.8-flash";
 
+import { askBackups } from "./ai-backup.server";
+
 const FALLBACK_MODEL = "gemini-3.5-flash-lite";
 const BUSY = [500, 503, 504];
 
@@ -22,6 +24,17 @@ async function fetchWithFallback(send: (model: string) => Promise<Response>): Pr
 }
 
 export async function callGateway(system: string, user: string): Promise<string> {
+  try {
+    return await callGemini(system, user);
+  } catch (error) {
+    console.error("Gemini failed", error);
+    const backup = await askBackups(system, user);
+    if (backup) return backup;
+    throw error;
+  }
+}
+
+async function callGemini(system: string, user: string): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("AI is not configured. Missing GEMINI_API_KEY.");
   const res = await fetchWithFallback((model) => fetch(GATEWAY_URL, {
